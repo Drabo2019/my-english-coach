@@ -4,6 +4,7 @@ import { Alert, Linking, Pressable, Switch } from 'react-native';
 
 import { Btn, Card, Chip, Row, SavedInput, Screen, T } from '@/components/ui';
 import { useApp } from '@/features/app-context';
+import { GOALS } from '@/features/goals';
 import { scheduleSmartReminder } from '@/services/notifications';
 import { shareApp } from '@/services/share';
 import { wipeAll, wipeConversations } from '@/services/storage/db';
@@ -86,6 +87,17 @@ export default function Settings() {
 
       <Card>
         <T v="h2">Learning</T>
+        <T v="small" dim>What you need English for (decides which situations come first)</T>
+        <Row>
+          {GOALS.map((g) => (
+            <Chip
+              key={g}
+              label={g}
+              active={profile.goals.includes(g)}
+              onPress={() => updateProfile({ goals: profile.goals.includes(g) ? profile.goals.filter((x) => x !== g) : [...profile.goals, g] })}
+            />
+          ))}
+        </Row>
         <T v="small" dim>Minutes per day</T>
         <Row>
           {[5, 10, 15, 20, 30, 45, 60].map((m) => (

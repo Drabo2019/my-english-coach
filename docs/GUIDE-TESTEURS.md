@@ -1,4 +1,4 @@
-# My English Coach — Guide du testeur (version 0.6.4)
+# My English Coach — Guide du testeur (version 0.7.0)
 
 Merci d'accepter de tester l'application. C'est une **version de test entre personnes de confiance** : elle n'est pas sur le Play Store, et vos retours servent à décider ce qu'on améliore. Vous êtes déjà à l'aise en anglais : c'est justement ce qui nous intéresse. La question centrale est **« est-ce que cette application m'aide encore à progresser à mon niveau (B2, C1, C2) ? »**
 
@@ -32,7 +32,7 @@ My English Coach est un entraîneur d'anglais pour francophones. Il suit une log
 
 1. **Touchez ce lien depuis votre téléphone** pour télécharger l'application (environ 70 Mo) :
    [**⬇ Télécharger My English Coach (APK)**](https://github.com/Drabo2019/my-english-coach/releases/latest/download/my-english-coach.apk)
-   Ce lien donne toujours la **dernière version** (actuellement la 0.6.4). Notes de version : [page des versions](https://github.com/Drabo2019/my-english-coach/releases/latest). Vous pouvez aussi recevoir le fichier par WhatsApp / Drive / clé USB.
+   Ce lien donne toujours la **dernière version** (actuellement la 0.7.0). Notes de version : [page des versions](https://github.com/Drabo2019/my-english-coach/releases/latest). Vous pouvez aussi recevoir le fichier par WhatsApp / Drive / clé USB.
 2. Touchez le fichier. Android demande d'**autoriser l'installation d'applications inconnues** pour l'application que vous utilisez (Chrome, Fichiers, WhatsApp…) : autorisez.
 3. **Google Play Protect** peut afficher « application non reconnue » : choisissez **Installer quand même**. C'est normal pour une version de test.
 4. Ouvrez **My English Coach**.
@@ -50,7 +50,7 @@ En bas de l'écran **Today**, touchez **Check for updates**. Si une nouvelle ver
 
 ## 3. Premier lancement : le test de niveau
 
-1. Répondez aux questions d'**objectifs** (pourquoi, combien de minutes par jour, domaine).
+1. Répondez aux questions d'**objectifs** (pourquoi, combien de minutes par jour, domaine). Ce que vous cochez décide quelles **situations et quels mots** viennent en premier (modifiable ensuite dans Settings → Learning) : cochez ce qui vous sert vraiment, pas tout.
 2. Passez le **test de niveau** (environ 10 minutes, 31 questions, de A1 à C2) : questions à choix, écoute, et phrases à répéter à voix haute.
 3. Vous obtenez un **niveau par compétence** (vocabulaire, grammaire, lecture, écoute, prononciation, expression) et vos points faibles.
 

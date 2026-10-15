@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Appear, Btn, Card, Chip, Input, Row, Screen, Speak, T, Tag } from '@/components/ui';
 import { SENTENCES } from '@/data/sentences';
 import { useApp } from '@/features/app-context';
+import { goalFocus } from '@/features/goals';
 import { norm, similarity } from '@/features/items';
 import { review as srsReview, newCard } from '@/features/srs';
 import { useTheme } from '@/hooks/use-theme';
@@ -22,17 +23,20 @@ const MODES: { id: Mode; label: string }[] = [
 
 const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
 
-function pick(levelIdx: number): Sentence {
+function pick(levelIdx: number, goals?: string[]): Sentence {
   const near = SENTENCES.filter((s) => Math.abs(LEVELS.indexOf(s.level) - levelIdx) <= 1);
   const pool = near.length ? near : SENTENCES;
-  return pool[Math.floor(Math.random() * pool.length)];
+  const focus = goalFocus(goals);
+  const fav = focus.any ? pool.filter((s) => focus.situations.has(s.situation)) : [];
+  const from = fav.length && Math.random() < 0.7 ? fav : pool;
+  return from[Math.floor(Math.random() * from.length)];
 }
 
 export default function Sentences() {
   const th = useTheme();
   const { profile } = useApp();
   const [mode, setMode] = useState<Mode>('order');
-  const [s, setS] = useState<Sentence>(() => pick(2));
+  const [s, setS] = useState<Sentence>(() => pick(2, profile.goals));
   const [result, setResult] = useState<null | { ok: boolean; note?: string }>(null);
   const [saved, setSaved] = useState(false);
   const t0 = useRef(Date.now());
@@ -84,7 +88,7 @@ export default function Sentences() {
     await saveCard(srsReview(c.reps === 0 ? newCard(c.id, 'sentence') : c, ok ? 2 : 0, Date.now() - t0.current, true));
   };
 
-  const next = () => setS(pick(level));
+  const next = () => setS(pick(level, profile.goals));
 
   return (
     <Screen>

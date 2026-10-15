@@ -26,7 +26,7 @@ First feedback from someone outside the project, on 0.5.x:
 3. **In-app feedback** with a description, version and device: done in 0.6.0 via the share sheet (no server). Optional direct WhatsApp number in `src/config.ts`. A server (e.g. Supabase, as in Abidjan Mobilité) is a separate privacy decision.
 4. **Appearance** (system / light / dark) and **share the app**: done in 0.6.0.
 
-Next candidates, in order of expected value: goals that actually drive content; shorter adaptive level test; conversation-first Today; better offline replies from the learner's own words (needs real transcripts from testers).
+Done in 0.7.0: goals now drive sentences, words and scenarios. Next candidates, in order of expected value: shorter adaptive level test; conversation-first Today; better offline replies from the learner's own words (needs real transcripts from testers).
 
 ## Backlog (unordered)
 

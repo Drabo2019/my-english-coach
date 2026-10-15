@@ -4,10 +4,10 @@ import { Pressable, View } from 'react-native';
 
 import { Btn, Card, Chip, Input, Row, Screen, T } from '@/components/ui';
 import { useApp } from '@/features/app-context';
+import { GOALS } from '@/features/goals';
 import { useInnerBack } from '@/hooks/use-inner-back';
 import { useTheme } from '@/hooks/use-theme';
 
-const GOALS = ['Work', 'Conversation', 'Travel', 'Living abroad', 'Studies', 'Exams', 'Technology', 'Films and series', 'Confidence', 'General level'];
 const TIMES = [5, 10, 15, 20, 30, 45, 60];
 const STEPS = 3;
 
@@ -44,7 +44,7 @@ export default function Onboarding() {
       {step === 0 && (
         <>
           <T v="title">What do you need English for?</T>
-          <T dim>My English Coach finds what you know, what you forget and where you get stuck, then gets you speaking. Pick as many as you like; you can change this later.</T>
+          <T dim>My English Coach finds what you know, what you forget and where you get stuck, then gets you speaking. Your choices decide which situations and words come first. Pick as many as you like; you can change them later in Settings.</T>
           <Row>
             {GOALS.map((g) => (
               <Chip key={g} label={g} active={goals.includes(g)} onPress={() => toggle(g)} />

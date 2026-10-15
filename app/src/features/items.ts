@@ -1,5 +1,6 @@
 import { SENTENCES } from '@/data/sentences';
 import { VOCAB } from '@/data/vocabulary';
+import { goalFocus } from './goals';
 import { LEVELS, type Level, type Profile, type SrsCard } from '@/types';
 
 export interface ReviewItem {
@@ -27,14 +28,17 @@ export function itemFor(c: Pick<SrsCard, 'id' | 'kind'>): ReviewItem | null {
 }
 
 const idx = (l: Level) => LEVELS.indexOf(l);
+/** How much a topic from the learner's goals is preferred (a full level is 1.0; the random jitter is ±0.4). */
+const GOAL_BONUS = 0.9;
 
 /** Next unseen cards, around the learner's level (slightly below → slightly above). */
 export function pickNew(profile: Profile, seen: Set<string>, n: number): { id: string; kind: 'vocab' | 'sentence' }[] {
   const target = Math.round((profile.levels.vocabulary + profile.levels.speaking) / 2);
+  const focus = goalFocus(profile.goals);
   const score = (l: Level) => Math.abs(idx(l) - target - 0.3);
   const pool = [
-    ...VOCAB.map((v) => ({ id: `vocab:${v.id}`, kind: 'vocab' as const, s: score(v.level) })),
-    ...SENTENCES.map((x) => ({ id: `sent:${x.id}`, kind: 'sentence' as const, s: score(x.level) + 0.2 })),
+    ...VOCAB.map((v) => ({ id: `vocab:${v.id}`, kind: 'vocab' as const, s: score(v.level) - (focus.categories.has(v.cat) ? GOAL_BONUS : 0) })),
+    ...SENTENCES.map((x) => ({ id: `sent:${x.id}`, kind: 'sentence' as const, s: score(x.level) + 0.2 - (focus.situations.has(x.situation) ? GOAL_BONUS : 0) })),
   ]
     .filter((x) => !seen.has(x.id))
     .sort((a, b) => a.s - b.s + (Math.random() - 0.5) * 0.8);

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 
 import { Btn, Card, Row, Screen, T, Tag } from '@/components/ui';
 import { useApp } from '@/features/app-context';
+import { goalFocus } from '@/features/goals';
 import { SCENARIOS } from '@/data/scenarios';
 import type { CorrectionMode } from '@/types';
 
@@ -14,16 +15,23 @@ const LEVELS: { label: string; mode: CorrectionMode }[] = [
 ];
 
 export default function Scenarios() {
-  const { updateSettings } = useApp();
+  const { updateSettings, profile } = useApp();
   const [open, setOpen] = useState<string | null>(null);
+  const focus = goalFocus(profile.goals);
+  // Scenarios that match your goals come first (the original order is kept inside each group).
+  const list = [...SCENARIOS].sort((a, b) => Number(focus.scenarios.has(b.id)) - Number(focus.scenarios.has(a.id)));
   return (
     <Screen>
       <Stack.Screen options={{ title: 'Scenarios' }} />
-      {SCENARIOS.map((s) => (
+      {focus.any && <T dim>Marked “For you” = chosen from your goals. You can change them in Settings.</T>}
+      {list.map((s) => (
         <Card key={s.id} onPress={() => setOpen(open === s.id ? null : s.id)}>
           <Row style={{ justifyContent: 'space-between' }}>
             <T v="h2">{`${s.icon}  ${s.title}`}</T>
-            <Tag label={s.level} tone="accent" />
+            <Row style={{ gap: 6, flexWrap: 'nowrap' }}>
+              {focus.scenarios.has(s.id) && <Tag label="For you" tone="good" />}
+              <Tag label={s.level} tone="accent" />
+            </Row>
           </Row>
           <T dim v="small">{s.goal}</T>
           {open === s.id && (

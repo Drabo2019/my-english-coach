@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.7.0] - 2026-10-16
+- Your goals now matter. What you pick at onboarding (Work, Travel, Living abroad, Conversation, Technology…) decides which sentences and words are proposed first and which scenarios are marked "For you" (and listed first). You can change your goals in Settings → Learning. Before this, the goals were stored but used nowhere (first outside feedback: "too academic").
+
 ## [0.6.4] - 2026-10-15
 - Cloud AI: a busy model (HTTP 503 "high demand", or 429) is retried twice with a short pause before falling back to the offline partner, and the message says the service is busy instead of showing raw JSON.
 - Build script: removes the generated android folder up front with a long-path-safe command (Windows "EBUSY" failures between builds).
