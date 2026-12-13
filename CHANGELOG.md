@@ -1,9 +1,7 @@
 # Changelog
 
-## [Unreleased]
-- Phrase Library (Learn tab): 791 common idioms, phrasal verbs, survival phrases, and short and long everyday, work and interview, travel, phone, shopping, health, feelings, small-talk and opinion phrases, with French translations and audio. Read-and-listen only, with search in English or French, for when you cannot do exercises.
-
 ## [0.7.0] - 2026-10-16
+- Phrase Library (Learn tab): 791 common idioms, phrasal verbs, survival phrases, and short and long everyday, work and interview, travel, phone, shopping, health, feelings, small-talk and opinion phrases, with French translations and audio. Read-and-listen only, with search in English or French, for when you cannot do exercises.
 - Your goals now matter. What you pick at onboarding (Work, Travel, Living abroad, Conversation, Technology…) decides which sentences and words are proposed first and which scenarios are marked "For you" (and listed first). You can change your goals in Settings → Learning. Before this, the goals were stored but used nowhere (first outside feedback: "too academic").
 
 ## [0.6.4] - 2026-10-15
